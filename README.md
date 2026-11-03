@@ -35,5 +35,6 @@ If you do not own yours, **BRENE** is an alternative:
 - GitHub: [@VD171](https://github.com/VD171)
 - XDA-Developers: [@VD171](https://xdaforums.com/m/vd171.4699873/)
 - Telegram: [@VD_Priv8](https://t.me/VD_Priv8)
+- Channel: [@Priv8_VD](https://t.me/Priv8_VD)
 - Discord: [@VD.Priv8](https://discord.com/users/1296831918989639721)
 - E-mail: [vd.priv8@pm.me](mailto:vd.priv8@pm.me)
