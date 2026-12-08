@@ -1,7 +1,7 @@
 # vdantiroot-susfs
 
-The **SUSFS** definitions (and only those) from my `vdantiroot` module, extracted to share as a
-reference. Covers `add_sus_path`, `add_sus_map`, `add_sus_kstat`, `enable_avc_log_spoofing`,
+The **SUSFS** definitions (and only those), extracted from a larger private module and shared
+standalone as a reference. Covers `add_sus_path`, `add_sus_map`, `add_sus_kstat`, `enable_avc_log_spoofing`,
 `hide_sus_mnts` and the sdcard paths.
 
 Portuguese version: [README.pt.md](README.pt.md)
