@@ -16,11 +16,12 @@ Portuguese version: [README.pt.md](README.pt.md)
 
 ## Environment dependencies
 
-This is not a standalone script - it is an excerpt that runs **inside** the module, so it expects:
+This is not a standalone script, it is an excerpt that runs **inside** the module, so it expects:
 
-- `$BIN` - directory where the `ksu_susfs` binary lives.
+- `$BIN`, the directory where the `ksu_susfs` binary lives.
 
-Adjust the `add_sus_map`/`add_sus_path` paths to the modules **you** use.
+The `add_sus_map` block auto-discovers every installed module's Zygisk library, so there is no
+per-module list to keep. Adjust the `add_sus_path` entries to the paths **you** want hidden.
 
 ## Alternative
 

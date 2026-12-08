@@ -1,8 +1,8 @@
 #!/system/bin/sh
 # ======================================================================
 #  VDANTIROOT-SUSFS  ::  SUSFS definitions
-#  This is my own module with many resetprop, susfs and settings.
-#  These are the SUSFS definitions (and only those) of that module.
+#  The SUSFS definitions (and only those) extracted from a larger private
+#  module, shared standalone as a reference.
 #
 #  Copyright (C) 2026  VD171
 #  SPDX-License-Identifier: MIT
@@ -14,10 +14,12 @@
 #
 #  Site           : https://vd171.ru
 #  Site           : https://vd.priv8.ru
+#  Site           : https://vd171.github.io/VD-Modules/
 #  Source         : https://github.com/VD171/vdantiroot-susfs
 #  GitHub         : @VD171 https://github.com/VD171
 #  XDA-Developers : @VD171 https://xdaforums.com/m/vd171.4699873/
 #  Telegram       : @VD_Priv8 https://t.me/VD_Priv8
+#  Channel        : @Priv8_VD https://t.me/Priv8_VD
 #  Discord        : @VD.Priv8 https://discord.com/users/1296831918989639721
 #  E-mail         : vd.priv8@pm.me
 # ======================================================================
@@ -64,22 +66,17 @@ for device in $(ls -Ld /proc/fs/jbd2/loop*8 | sed 's|/proc/fs/jbd2/||; s|-8||');
     susfs add_sus_path /proc/fs/ext4/${device}
 done
 susfs enable_avc_log_spoofing 1
-susfs add_sus_map /data/adb/modules/COPG-VD/zygisk/arm64-v8a.so
-susfs add_sus_map /data/adb/modules/COPG-VD/zygisk/armeabi-v7a.so
-susfs add_sus_map /data/adb/modules/playintegrityfix/zygisk/arm64-v8a.so
-susfs add_sus_map /data/adb/modules/playintegrityfix/zygisk/armeabi-v7a.so
-susfs add_sus_map /data/adb/modules/treat_wheel/zygisk/arm64-v8a.so
-susfs add_sus_map /data/adb/modules/treat_wheel/zygisk/armeabi-v7a.so
-susfs add_sus_map /data/adb/modules/zygisk-sui/zygisk/arm64-v8a.so
-susfs add_sus_map /data/adb/modules/zygisk-sui/zygisk/armeabi-v7a.so
-susfs add_sus_map /data/adb/modules/zygisk_lsposed/zygisk/arm64-v8a.so
-susfs add_sus_map /data/adb/modules/zygisk_lsposed/zygisk/armeabi-v7a.so
+# Hide every installed module's Zygisk library from memory maps. Generic: it
+# covers whatever Zygisk modules you run, with no per-module list to maintain.
+for so in /data/adb/modules/*/zygisk/*.so; do
+    [ -e "$so" ] && susfs add_sus_map "$so"
+done
+# ReZygisk shared libraries.
 susfs add_sus_map /data/adb/rezygisk/lib/libzygisk.so
 susfs add_sus_map /data/adb/rezygisk/lib64/libzygisk.so
+# Replaced system fonts (example; adjust to your own replacements).
 susfs add_sus_map /system/fonts/Roboto-Regular.ttf
 susfs add_sus_map /system/fonts/RobotoStatic-Regular.ttf
-susfs add_sus_map /data/adb/modules/hma_oss_zygisk/zygisk/arm64-v8a.so
-susfs add_sus_map /data/adb/modules/hma_oss_zygisk/zygisk/armeabi-v7a.so
 for i in $(ls /data/local/tmp); do
     susfs add_sus_path_loop "/data/local/tmp/$i"
 done
