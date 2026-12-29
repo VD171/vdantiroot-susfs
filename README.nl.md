@@ -35,7 +35,7 @@ gedeeld als referentie. Dekt `add_sus_path`, `add_sus_map`, `add_sus_kstat`,
 
 `susfs.sh` detecteert automatisch welke SUSFS-variant aanwezig is en routeert de commando's:
 
-- **LKM** ([inforcqb/susfs4ksu-lkm](https://github.com/inforcqb/susfs4ksu-lkm)): past de regels toe via de `/proc/susfs_*`-nodes.
+- **LKM** ([inforcqb/susfs4ksu-lkm](https://github.com/inforcqb/susfs4ksu-lkm)): `add_sus_path` en `add_sus_kstat` lopen via de `/proc/susfs_*`-nodes. De overige opdrachten roepen nog steeds de binary `ksu_susfs` aan.
 - **Classic** (susfs4ksu via `ksu_susfs`): past alles toe via de `ksu_susfs`-binary.
 - **None**: wordt een no-op.
 

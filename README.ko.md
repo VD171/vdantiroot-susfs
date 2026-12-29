@@ -35,7 +35,7 @@
 
 `susfs.sh`는 어떤 SUSFS 변형이 있는지 자동으로 감지하여 명령을 라우팅합니다:
 
-- **LKM** ([inforcqb/susfs4ksu-lkm](https://github.com/inforcqb/susfs4ksu-lkm)): `/proc/susfs_*` 노드를 통해 규칙을 적용합니다.
+- **LKM** ([inforcqb/susfs4ksu-lkm](https://github.com/inforcqb/susfs4ksu-lkm)): `add_sus_path`와 `add_sus_kstat`은 `/proc/susfs_*` 노드를 거칩니다. 나머지 명령은 여전히 `ksu_susfs` 바이너리를 호출합니다.
 - **Classic** (`ksu_susfs`를 통한 susfs4ksu): 모든 것을 `ksu_susfs` 바이너리를 통해 적용합니다.
 - **None**: no-op이 됩니다.
 

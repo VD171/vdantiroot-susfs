@@ -35,7 +35,7 @@ bağımsız biçimde paylaşılmıştır. `add_sus_path`, `add_sus_map`, `add_su
 
 `susfs.sh`, hangi SUSFS varyantının mevcut olduğunu otomatik olarak algılar ve komutları yönlendirir:
 
-- **LKM** ([inforcqb/susfs4ksu-lkm](https://github.com/inforcqb/susfs4ksu-lkm)): kuralları `/proc/susfs_*` düğümleri üzerinden uygular.
+- **LKM** ([inforcqb/susfs4ksu-lkm](https://github.com/inforcqb/susfs4ksu-lkm)): `add_sus_path` ve `add_sus_kstat`, `/proc/susfs_*` düğümleri üzerinden çalışır. Diğer komutlar hâlâ `ksu_susfs` ikili dosyasını çağırır.
 - **Classic** (`ksu_susfs` üzerinden susfs4ksu): her şeyi `ksu_susfs` ikili dosyası üzerinden uygular.
 - **None**: işlemsiz (no-op) hâline gelir.
 

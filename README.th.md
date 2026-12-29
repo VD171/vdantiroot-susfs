@@ -35,7 +35,7 @@
 
 `susfs.sh` จะตรวจจับโดยอัตโนมัติว่ามี SUSFS รูปแบบใดอยู่ และกำหนดเส้นทางคำสั่ง:
 
-- **LKM** ([inforcqb/susfs4ksu-lkm](https://github.com/inforcqb/susfs4ksu-lkm)): ใช้กฎผ่านโหนด `/proc/susfs_*`
+- **LKM** ([inforcqb/susfs4ksu-lkm](https://github.com/inforcqb/susfs4ksu-lkm)): `add_sus_path` และ `add_sus_kstat` ทำงานผ่านโหนด `/proc/susfs_*` ส่วนคำสั่งอื่นยังคงเรียกใช้ไบนารี `ksu_susfs`
 - **Classic** (susfs4ksu ผ่าน `ksu_susfs`): ใช้ทุกอย่างผ่านไบนารี `ksu_susfs`
 - **None**: กลายเป็น no-op
 

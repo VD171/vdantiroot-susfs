@@ -35,7 +35,7 @@ in modo autonomo come riferimento. Copre `add_sus_path`, `add_sus_map`, `add_sus
 
 `susfs.sh` rileva automaticamente quale variante di SUSFS è presente e instrada i comandi:
 
-- **LKM** ([inforcqb/susfs4ksu-lkm](https://github.com/inforcqb/susfs4ksu-lkm)): applica le regole tramite i nodi `/proc/susfs_*`.
+- **LKM** ([inforcqb/susfs4ksu-lkm](https://github.com/inforcqb/susfs4ksu-lkm)): `add_sus_path` e `add_sus_kstat` passano per i nodi `/proc/susfs_*`. Gli altri comandi chiamano ancora il binario `ksu_susfs`.
 - **Classic** (susfs4ksu via `ksu_susfs`): applica tutto tramite il binario `ksu_susfs`.
 - **None**: diventa un'operazione nulla.
 

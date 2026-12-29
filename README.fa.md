@@ -35,7 +35,7 @@
 
 `susfs.sh` به‌طور خودکار تشخیص می‌دهد کدام گونهٔ SUSFS حاضر است و فرمان‌ها را مسیریابی می‌کند:
 
-- **LKM** ([inforcqb/susfs4ksu-lkm](https://github.com/inforcqb/susfs4ksu-lkm)): قواعد را از طریق گره‌های `/proc/susfs_*` اعمال می‌کند.
+- **LKM** ([inforcqb/susfs4ksu-lkm](https://github.com/inforcqb/susfs4ksu-lkm)): `add_sus_path` و `add_sus_kstat` از طریق گره‌های `/proc/susfs_*` اعمال می‌شوند. بقیهٔ دستورها همچنان باینری `ksu_susfs` را فراخوانی می‌کنند.
 - **Classic** (susfs4ksu از طریق `ksu_susfs`): همه چیز را از طریق باینری `ksu_susfs` اعمال می‌کند.
 - **None**: به یک عملیات بی‌اثر (no-op) تبدیل می‌شود.
 

@@ -35,7 +35,7 @@ và chia sẻ độc lập để tham khảo. Bao gồm `add_sus_path`, `add_sus
 
 `susfs.sh` tự động phát hiện biến thể SUSFS nào đang hiện diện và định tuyến các lệnh:
 
-- **LKM** ([inforcqb/susfs4ksu-lkm](https://github.com/inforcqb/susfs4ksu-lkm)): áp dụng các quy tắc thông qua các nút `/proc/susfs_*`.
+- **LKM** ([inforcqb/susfs4ksu-lkm](https://github.com/inforcqb/susfs4ksu-lkm)): `add_sus_path` và `add_sus_kstat` đi qua các nút `/proc/susfs_*`. Các lệnh còn lại vẫn gọi tệp nhị phân `ksu_susfs`.
 - **Classic** (susfs4ksu qua `ksu_susfs`): áp dụng mọi thứ thông qua tệp nhị phân `ksu_susfs`.
 - **None**: trở thành thao tác rỗng (no-op).
 

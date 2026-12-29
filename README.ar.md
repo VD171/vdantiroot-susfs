@@ -35,7 +35,7 @@
 
 يكتشف `susfs.sh` تلقائيًا أي متغيّر من SUSFS موجود ويوجّه الأوامر:
 
-- **LKM** ([inforcqb/susfs4ksu-lkm](https://github.com/inforcqb/susfs4ksu-lkm)): يطبّق القواعد عبر عُقد `/proc/susfs_*`.
+- **LKM** ([inforcqb/susfs4ksu-lkm](https://github.com/inforcqb/susfs4ksu-lkm)): يمرّ `add_sus_path` و`add_sus_kstat` عبر عُقد `/proc/susfs_*`، أما بقية الأوامر فما زالت تستدعي الملف التنفيذي `ksu_susfs`.
 - **Classic** (susfs4ksu عبر `ksu_susfs`): يطبّق كل شيء عبر الملف الثنائي `ksu_susfs`.
 - **None**: يصبح عملية لا تأثير لها (no-op).
 

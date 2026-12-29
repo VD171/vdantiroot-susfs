@@ -35,7 +35,7 @@ reference. Pokrývá `add_sus_path`, `add_sus_map`, `add_sus_kstat`,
 
 `susfs.sh` automaticky zjistí, která varianta SUSFS je přítomna, a směruje příkazy:
 
-- **LKM** ([inforcqb/susfs4ksu-lkm](https://github.com/inforcqb/susfs4ksu-lkm)): aplikuje pravidla přes uzly `/proc/susfs_*`.
+- **LKM** ([inforcqb/susfs4ksu-lkm](https://github.com/inforcqb/susfs4ksu-lkm)): `add_sus_path` a `add_sus_kstat` jdou přes uzly `/proc/susfs_*`. Ostatní příkazy dál volají binárku `ksu_susfs`.
 - **Classic** (susfs4ksu přes `ksu_susfs`): aplikuje vše přes binárku `ksu_susfs`.
 - **None**: stává se prázdnou operací.
 

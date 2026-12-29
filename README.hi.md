@@ -35,7 +35,7 @@
 
 `susfs.sh` स्वचालित रूप से पता लगाता है कि कौन-सा SUSFS वैरिएंट मौजूद है और कमांड को रूट करता है:
 
-- **LKM** ([inforcqb/susfs4ksu-lkm](https://github.com/inforcqb/susfs4ksu-lkm)): `/proc/susfs_*` नोड्स के माध्यम से नियम लागू करता है।
+- **LKM** ([inforcqb/susfs4ksu-lkm](https://github.com/inforcqb/susfs4ksu-lkm)): `add_sus_path` और `add_sus_kstat` `/proc/susfs_*` नोड्स के माध्यम से जाते हैं। बाकी कमांड अब भी `ksu_susfs` बाइनरी को कॉल करते हैं।
 - **Classic** (`ksu_susfs` के माध्यम से susfs4ksu): सब कुछ `ksu_susfs` बाइनरी के माध्यम से लागू करता है।
 - **None**: एक no-op बन जाता है।
 

@@ -35,7 +35,7 @@
 
 `susfs.sh` は、どの SUSFS バリアントが存在するかを自動検出してコマンドを振り分けます：
 
-- **LKM** ([inforcqb/susfs4ksu-lkm](https://github.com/inforcqb/susfs4ksu-lkm))：`/proc/susfs_*` ノードを通じてルールを適用します。
+- **LKM** ([inforcqb/susfs4ksu-lkm](https://github.com/inforcqb/susfs4ksu-lkm))：`add_sus_path` と `add_sus_kstat` は `/proc/susfs_*` ノードを経由します。その他のコマンドは引き続き `ksu_susfs` バイナリを呼び出します。
 - **Classic**（`ksu_susfs` 経由の susfs4ksu）：すべてを `ksu_susfs` バイナリを通じて適用します。
 - **None**：no-op になります。
 

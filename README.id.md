@@ -35,7 +35,7 @@ secara mandiri sebagai referensi. Mencakup `add_sus_path`, `add_sus_map`, `add_s
 
 `susfs.sh` secara otomatis mendeteksi varian SUSFS mana yang ada dan merutekan perintahnya:
 
-- **LKM** ([inforcqb/susfs4ksu-lkm](https://github.com/inforcqb/susfs4ksu-lkm)): menerapkan aturan melalui node `/proc/susfs_*`.
+- **LKM** ([inforcqb/susfs4ksu-lkm](https://github.com/inforcqb/susfs4ksu-lkm)): `add_sus_path` dan `add_sus_kstat` melalui node `/proc/susfs_*`. Perintah lainnya tetap memanggil biner `ksu_susfs`.
 - **Classic** (susfs4ksu via `ksu_susfs`): menerapkan semuanya melalui biner `ksu_susfs`.
 - **None**: menjadi no-op.
 

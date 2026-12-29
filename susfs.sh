@@ -69,8 +69,8 @@ susfs enable_avc_log_spoofing 1
 for so in /data/adb/modules/*/zygisk/*.so; do
     [ -e "$so" ] && susfs add_sus_map "$so"
 done
-# Do NOT hide stock resources: /data/adb, the module dirs and the stock fonts exist on every
-# rooted device, so hiding a path that should be there is itself a trace. Only hide what you inject.
+# Do NOT hide stock resources: paths and fonts that a factory device also has are expected to be
+# there, so hiding a path that should be there is itself a trace. Only hide what you inject.
 # ReZygisk shared libraries.
 susfs add_sus_map /data/adb/rezygisk/lib/libzygisk.so
 susfs add_sus_map /data/adb/rezygisk/lib64/libzygisk.so
@@ -79,7 +79,11 @@ for i in $(ls /data/local/tmp); do
 done
 for n in 0 1 2 3 4 5; do susfs add_sus_path_loop "/dev/pts/$n"; done
 susfs add_sus_kstat_statically /data/local/tmp 100 default default 4096 default default default default default default 8 4096
-susfs hide_sus_mnts_for_non_su_procs 1 2>/dev/null || susfs hide_sus_mnts_for_all_procs 1
+# The command was renamed between versions, and the tool exits 0 even for an unknown one: pick by its help text.
+case "$("$SUSFS_BIN" 2>&1)" in
+    *hide_sus_mnts_for_non_su_procs*) susfs hide_sus_mnts_for_non_su_procs 1 ;;
+    *)                                susfs hide_sus_mnts_for_all_procs 1 ;;
+esac
 
 susfs set_sdcard_root_path /sdcard
 susfs set_android_data_root_path /sdcard/Android/data

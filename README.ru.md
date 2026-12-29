@@ -35,7 +35,7 @@
 
 `susfs.sh` автоматически определяет, какой вариант SUSFS присутствует, и направляет команды:
 
-- **LKM** ([inforcqb/susfs4ksu-lkm](https://github.com/inforcqb/susfs4ksu-lkm)): применяет правила через узлы `/proc/susfs_*`.
+- **LKM** ([inforcqb/susfs4ksu-lkm](https://github.com/inforcqb/susfs4ksu-lkm)): `add_sus_path` и `add_sus_kstat` работают через узлы `/proc/susfs_*`. Остальные команды по-прежнему вызывают бинарный файл `ksu_susfs`.
 - **Classic** (susfs4ksu через `ksu_susfs`): применяет всё через бинарник `ksu_susfs`.
 - **None**: становится пустой операцией.
 

@@ -35,7 +35,7 @@
 
 `susfs.sh` 会自动检测存在哪种 SUSFS 变体并路由命令：
 
-- **LKM** ([inforcqb/susfs4ksu-lkm](https://github.com/inforcqb/susfs4ksu-lkm))：通过 `/proc/susfs_*` 节点应用规则。
+- **LKM** ([inforcqb/susfs4ksu-lkm](https://github.com/inforcqb/susfs4ksu-lkm))：`add_sus_path` 和 `add_sus_kstat` 通过 `/proc/susfs_*` 节点执行。其他命令仍然调用 `ksu_susfs` 二进制文件。
 - **Classic**（通过 `ksu_susfs` 的 susfs4ksu）：通过 `ksu_susfs` 二进制文件应用一切。
 - **None**：变为空操作（no-op）。
 
