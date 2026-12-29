@@ -1,3 +1,26 @@
+<!--
+  ======================================================================
+   VDANTIROOT-SUSFS  ::  SUSFS definitions
+   The SUSFS definitions (and only those) extracted from a larger private module, shared standalone as a reference.
+
+   Copyright (C) 2026  VD171
+   SPDX-License-Identifier: MIT
+
+   Free software under the MIT License; see the LICENSE file.
+
+   Site           : https://vd171.ru
+   Site           : https://vd.priv8.ru
+   Site           : https://vd171.github.io/VD-Modules/
+   Source         : https://github.com/VD171/vdantiroot-susfs
+   GitHub         : @VD171 https://github.com/VD171
+   XDA-Developers : @VD171 https://xdaforums.com/m/vd171.4699873/
+   Telegram       : @VD_Priv8 https://t.me/VD_Priv8
+   Channel        : @Priv8_VD https://t.me/Priv8_VD
+   Discord        : @VD.Priv8 https://discord.com/users/1296831918989639721
+   E-mail         : vd.priv8@pm.me
+  ======================================================================
+-->
+
 # vdantiroot-susfs
 
 더 큰 비공개 모듈에서 추출하여 참고용으로 독립적으로 공유한 **SUSFS** 정의(그것만).
@@ -46,7 +69,7 @@ AI 및 에이전트 기여자를 환영하며, 사람과 동일한 검토 기준
 
 모든 공개 VD171 모듈은 전체 [VD-Modules 카탈로그](https://github.com/VD171/VD-Modules)를 참조하세요.
 
-## Contacts
+## 연락처
 
 - Site           : https://vd171.ru
 - Site           : https://vd.priv8.ru

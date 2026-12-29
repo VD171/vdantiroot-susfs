@@ -1,3 +1,26 @@
+<!--
+  ======================================================================
+   VDANTIROOT-SUSFS  ::  SUSFS definitions
+   The SUSFS definitions (and only those) extracted from a larger private module, shared standalone as a reference.
+
+   Copyright (C) 2026  VD171
+   SPDX-License-Identifier: MIT
+
+   Free software under the MIT License; see the LICENSE file.
+
+   Site           : https://vd171.ru
+   Site           : https://vd.priv8.ru
+   Site           : https://vd171.github.io/VD-Modules/
+   Source         : https://github.com/VD171/vdantiroot-susfs
+   GitHub         : @VD171 https://github.com/VD171
+   XDA-Developers : @VD171 https://xdaforums.com/m/vd171.4699873/
+   Telegram       : @VD_Priv8 https://t.me/VD_Priv8
+   Channel        : @Priv8_VD https://t.me/Priv8_VD
+   Discord        : @VD.Priv8 https://discord.com/users/1296831918989639721
+   E-mail         : vd.priv8@pm.me
+  ======================================================================
+-->
+
 # vdantiroot-susfs
 
 As definições do **SUSFS** (e somente elas), extraídas de um módulo privado maior e compartilhadas
@@ -46,7 +69,7 @@ Cada página do wiki também é traduzida para todos os idiomas suportados, esco
 
 Veja o [catálogo completo do VD-Modules](https://github.com/VD171/VD-Modules) para todos os módulos públicos do VD171.
 
-## Contacts
+## Contatos
 
 - Site           : https://vd171.ru
 - Site           : https://vd.priv8.ru
@@ -67,7 +90,7 @@ vdantiroot-susfs é licenciado sob a Licença MIT. Veja [LICENSE](LICENSE).
 
 Android, KernelSU, APatch, Magisk e SUSFS pertencem aos seus respectivos proprietários. Este projeto não é afiliado a eles nem endossado por eles.
 
-## Tags
+## Etiquetas
 
 `susfs` `susfs4ksu` `kernelsu` `apatch` `magisk` `root-hiding` `vdantiroot-susfs`
 

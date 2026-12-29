@@ -55,8 +55,6 @@ _susfs_lkm() {
 rm -f /data/adb/susfs_umount_for_zygote_system_process
 susfs add_sus_path_loop /system/addon.d
 susfs add_sus_path /system/addon.d
-susfs add_sus_path /data/adb
-susfs add_sus_path /data/adb/modules
 susfs add_sus_path /vendor/bin/install-recovery.sh
 susfs add_sus_path /system/bin/install-recovery.sh
 susfs add_sus_path /debug_ramdisk
@@ -71,18 +69,17 @@ susfs enable_avc_log_spoofing 1
 for so in /data/adb/modules/*/zygisk/*.so; do
     [ -e "$so" ] && susfs add_sus_map "$so"
 done
+# Do NOT hide stock resources: /data/adb, the module dirs and the stock fonts exist on every
+# rooted device, so hiding a path that should be there is itself a trace. Only hide what you inject.
 # ReZygisk shared libraries.
 susfs add_sus_map /data/adb/rezygisk/lib/libzygisk.so
 susfs add_sus_map /data/adb/rezygisk/lib64/libzygisk.so
-# Replaced system fonts (example; adjust to your own replacements).
-susfs add_sus_map /system/fonts/Roboto-Regular.ttf
-susfs add_sus_map /system/fonts/RobotoStatic-Regular.ttf
 for i in $(ls /data/local/tmp); do
     susfs add_sus_path_loop "/data/local/tmp/$i"
 done
 for n in 0 1 2 3 4 5; do susfs add_sus_path_loop "/dev/pts/$n"; done
 susfs add_sus_kstat_statically /data/local/tmp 100 default default 4096 default default default default default default 8 4096
-susfs hide_sus_mnts_for_all_procs 1
+susfs hide_sus_mnts_for_non_su_procs 1 2>/dev/null || susfs hide_sus_mnts_for_all_procs 1
 
 susfs set_sdcard_root_path /sdcard
 susfs set_android_data_root_path /sdcard/Android/data
@@ -97,6 +94,12 @@ susfs add_sus_path /sdcard/TWRP
 susfs add_sus_path /sdcard/OhMyFont
 susfs add_sus_path /sdcard/AppManager
 susfs add_sus_path /storage/emulated/TWRP
+
+# Reconcile the MediaStore after hiding /sdcard paths: a path hidden via sus_path shows up as
+# listed-but-ENOENT in the media index (the scanner, blinded by sus_path, gets ENOENT) = a tell.
+# Re-scanning prunes the stale entries so the hidden path leaves no trace in the gallery/MediaStore.
+# Safe no-op where 'content' is unavailable.
+content call --uri content://media/external --method scan_volume --arg external_primary >/dev/null 2>&1
 
 case "$SUSFS_IFACE" in lkm|classic)
     i=0; while [ $i -lt 60 ]; do
